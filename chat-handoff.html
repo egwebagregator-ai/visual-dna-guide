@@ -11,13 +11,18 @@
     .handoff-hero { min-height: 0; grid-template-columns: 1.12fr 1fr; padding-block: clamp(34px, 7vw, 88px); }
     .handoff-hero h1 { font-size: clamp(2.65rem, 6.5vw, 5.65rem); line-height: .98; }
     .handoff-hero .intro { max-width: 35rem; }
-    .sample { margin: 0; background: #231c15; border: 1px solid var(--line); }
-    .sample figcaption { padding: 15px clamp(16px, 3vw, 28px); border-bottom: 1px solid var(--line); color: var(--gold); }
-    .sample dl { margin: 0; padding: 8px clamp(16px, 3vw, 28px); }
-    .sample dt { font-weight: 700; }
-    .sample dd { margin: 5px 0 0; color: var(--soft); line-height: 1.5; }
-    .sample dl div { padding-block: 12px; }
-    .sample dl div + div { border-top: 1px solid var(--line); }
+    .handoff-chat { min-width: 0; margin: 0; }
+    .handoff-chat figcaption { color: var(--gold); font-size: 1rem; font-weight: 650; }
+    .chat-context { margin: 7px 0 16px; color: var(--soft); line-height: 1.5; }
+    .chat-turn { width: fit-content; max-width: 94%; margin: 0 0 14px; }
+    .chat-turn:last-child { margin-bottom: 0; }
+    .chat-turn dt { margin-bottom: 5px; font-size: .85rem; font-weight: 650; }
+    .chat-turn dd { margin: 0; padding: 12px 15px; overflow-wrap: anywhere; line-height: 1.5; }
+    .chat-request { margin-left: auto; }
+    .chat-request dt { text-align: right; }
+    .chat-request dd { border-radius: 12px 12px 3px 12px; background: #362a1b; }
+    .chat-reply dt { color: var(--gold); }
+    .chat-reply dd { border: 1px solid var(--line); border-radius: 12px 12px 12px 3px; background: #231c15; }
     .handoff-section { border-top: 1px solid var(--line); padding-block: clamp(27px, 5vw, 48px); }
     .handoff-section p, .handoff-section li { line-height: 1.6; max-width: 69ch; }
     .handoff-section p { color: var(--soft); }
@@ -47,12 +52,16 @@
         <p class="intro">Настрой ChatGPT или Codex готовить заметку для переноса, когда в длинном диалоге начинают теряться важные детали. Возьми с собой цель, решения и конкретный следующий шаг.</p>
         <a class="primary" href="#rule">Взять правило</a>
       </div>
-      <figure class="sample">
-        <figcaption>Пример переноса проекта в новый чат</figcaption>
-        <dl>
-          <div><dt>Цель</dt><dd>Подготовить бесплатные правила для ChatGPT и Codex.</dd></div>
-          <div><dt>Что уже есть</dt><dd>Черновик правил и интервью «Настрой ChatGPT под себя».</dd></div>
-          <div><dt>Следующий шаг</dt><dd>Оформить страницу с одним примером применения.</dd></div>
+      <figure class="handoff-chat">
+        <figcaption>Как мы продолжили этот проект в новом чате</figcaption>
+        <p class="chat-context">Из старого чата перенесли заметку с черновиком правил и вариантами запуска.</p>
+        <dl class="chat-turn chat-request">
+          <dt>Елена в новом чате</dt>
+          <dd>«Джарвис, продолжи разработку нового лид-магнита для ChatGPT и Codex по документу […] Начнём с выбора формата запуска и 1 кейса для демонстрации».</dd>
+        </dl>
+        <dl class="chat-turn chat-reply">
+          <dt>Джарвис</dt>
+          <dd>«Я бы запустил 1 страницу с готовыми правилами для ChatGPT и Codex […]».</dd>
         </dl>
       </figure>
     </section>
