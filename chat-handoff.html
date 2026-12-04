@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151311">
+  <meta name="description" content="Готовое правило для ChatGPT и Codex, чтобы сохранить решения и продолжить работу в новом чате.">
+  <title>Перенос в новый чат · Елена Марчук</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .handoff-hero { min-height: 0; grid-template-columns: 1.12fr 1fr; padding-block: clamp(34px, 7vw, 88px); }
+    .handoff-hero h1 { font-size: clamp(2.65rem, 6.5vw, 5.65rem); line-height: .98; }
+    .handoff-hero .intro { max-width: 35rem; }
+    .sample { margin: 0; background: #231c15; border: 1px solid var(--line); }
+    .sample figcaption { padding: 15px clamp(16px, 3vw, 28px); border-bottom: 1px solid var(--line); color: var(--gold); }
+    .sample dl { margin: 0; padding: 8px clamp(16px, 3vw, 28px); }
+    .sample dt { font-weight: 700; }
+    .sample dd { margin: 5px 0 0; color: var(--soft); line-height: 1.5; }
+    .sample dl div { padding-block: 12px; }
+    .sample dl div + div { border-top: 1px solid var(--line); }
+    .handoff-section { border-top: 1px solid var(--line); padding-block: clamp(27px, 5vw, 48px); }
+    .handoff-section p, .handoff-section li { line-height: 1.6; max-width: 69ch; }
+    .handoff-section p { color: var(--soft); }
+    .handoff-section a, footer a { color: var(--gold); }
+    .platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; margin-top: 22px; }
+    .platforms article { border-top: 1px solid var(--line); }
+    .platforms h3 { margin: 14px 0 0; font-size: 1.15rem; }
+    .platforms p { margin-top: 8px; }
+    .copy-box { margin-top: 19px; }
+    .copy-box .actions { margin-top: 14px; column-gap: 10px; }
+    .copy-status { flex: 1 1 14rem; min-height: 1.3em; margin: 0; }
+    @media (max-width: 680px) {
+      .handoff-hero, .platforms { grid-template-columns: 1fr; }
+      .copy-status:empty { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead shell">
+    <span class="author">Елена Марчук</span>
+    <a class="profile" href="setup.html">Настрой ChatGPT под себя</a>
+  </header>
+  <main>
+    <section class="hero handoff-hero shell" aria-labelledby="title">
+      <div>
+        <h1 id="title">Продолжи работу в новом чате</h1>
+        <p class="intro">Настрой ChatGPT или Codex готовить заметку для переноса, когда в длинном диалоге начинают теряться важные детали. Возьми с собой цель, решения и конкретный следующий шаг.</p>
+        <a class="primary" href="#rule">Взять правило</a>
+      </div>
+      <figure class="sample">
+        <figcaption>Пример переноса проекта в новый чат</figcaption>
+        <dl>
+          <div><dt>Цель</dt><dd>Подготовить бесплатные правила для ChatGPT и Codex.</dd></div>
+          <div><dt>Что уже есть</dt><dd>Черновик правил и интервью «Настрой ChatGPT под себя».</dd></div>
+          <div><dt>Следующий шаг</dt><dd>Оформить страницу с одним примером применения.</dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="handoff-section shell" id="rule" aria-labelledby="rule-title">
+      <h2 id="rule-title">Правило для длинных диалогов</h2>
+      <p>Добавь правило к своим инструкциям. Ассистент готовит заметку по признакам потери контекста или по твоей команде. Новый чат ты открываешь сам.</p>
+      <div class="copy-box">
+        <pre id="rule-text">Если в длинном диалоге начинают теряться согласованные требования или важные детали, подготовь заметку для переноса в новый чат. Если я прямо пишу «Сделай перенос», подготовь её сразу.
+
+Сохрани цель и ожидаемый результат, принятые решения и их причины, требования, выполненную работу, важные ссылки и файлы, открытые вопросы и конкретный следующий шаг. Отметь, какие материалы надо приложить заново. Не додумывай недостающие сведения.
+
+В конце дай одно готовое сообщение для нового чата. В Codex, если работа идёт в папке проекта, сохрани заметку в отдельном Markdown-файле и укажи его путь в этом сообщении.</pre>
+        <div class="actions">
+          <button type="button" data-copy="rule-text" hidden>Скопировать правило</button>
+          <span class="copy-status" role="status"></span>
+        </div>
+      </div>
+      <div class="platforms">
+        <article>
+          <h3>ChatGPT</h3>
+          <p>Для обычных чатов добавь правило в пользовательские инструкции. Если работаешь в проекте, добавь его в инструкции проекта и открой новый чат там же. Вставь готовую заметку первым сообщением и приложи нужные материалы.</p>
+          <p><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">Пользовательские инструкции</a> · <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Инструкции проекта</a></p>
+        </article>
+        <article>
+          <h3>Codex</h3>
+          <p>Добавь правило в действующий <code>AGENTS.md</code> проекта. Открой новый чат в той же папке и вставь подготовленное сообщение с путём к заметке.</p>
+          <p><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Инструкции для AGENTS.md</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="handoff-section shell" aria-labelledby="test-title">
+      <h2 id="test-title">Попробуй на своём проекте</h2>
+      <p>Отправь команду в текущий рабочий чат. Проверь заметку по 3 пунктам. Понятна ли цель? Сохранилось ли главное решение? Можно ли сразу сделать следующий шаг?</p>
+      <div class="copy-box">
+        <pre id="test-text">Сделай перенос в новый чат. Собери цель, решения, ограничения, сделанное, важные файлы, открытые вопросы и следующий шаг. В конце дай первое сообщение для нового чата.</pre>
+        <div class="actions">
+          <button type="button" data-copy="test-text" hidden>Скопировать команду</button>
+          <span class="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="handoff-section shell" aria-labelledby="limit-title">
+      <h2 id="limit-title">Если чат уже достиг лимита</h2>
+      <p><strong>В ChatGPT</strong> используй переход с резюме, если интерфейс его предлагает. Можно также открыть отдельный чат и вручную перенести важные сообщения из истории. Проверь резюме перед продолжением. <a href="https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full">Справка ChatGPT о лимите контекста</a></p>
+      <p><strong>В Codex</strong> сжатие истории позволяет продолжить работу в текущем чате. Если нужен отдельный чат, используй заметку из проекта. Для технической автоматизации Codex поддерживает событие <code>PreCompact</code>. Оно может запустить настроенный скрипт перед сжатием истории. <a href="https://learn.chatgpt.com/docs/hooks#precompact">Документация PreCompact</a></p>
+    </section>
+  </main>
+  <footer class="shell">
+    <div>
+      <h2>Подстрой остальные правила под себя</h2>
+      <p>Короткое интервью поможет собрать инструкции для твоих рабочих задач.</p>
+    </div>
+    <a class="profile" href="setup.html">Открыть интервью</a>
+  </footer>
+  <script>
+    for (const button of document.querySelectorAll('[data-copy]')) {
+      const source = document.getElementById(button.dataset.copy);
+      const status = button.nextElementSibling;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent.trim());
+          status.textContent = 'Скопировано.';
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          status.textContent = 'Текст выделен. Скопируй его через меню или Ctrl+C.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
